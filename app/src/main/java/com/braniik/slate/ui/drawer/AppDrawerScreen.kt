@@ -318,7 +318,6 @@ fun AppDrawerScreen(
                 1 -> "1 app"
                 else -> "$selectedCount apps"
             }
-            val onDismiss = { ui.showDistribute = false }
 
             fun getSelectedApps(): List<HomeScreenApp> {
                 if (targets.isEmpty())
@@ -335,10 +334,14 @@ fun AppDrawerScreen(
                 }
             }
 
-            DistributeDialog(title, onDismiss, { distributionAxis ->
-                storeApps(distribute(distributionAxis, getSelectedApps()))
-                ui.showDistribute = false
-            })
+            DistributeDialog(
+                title,
+                onDismiss = { ui.showDistribute = false },
+                onApply = { distributionAxis ->
+                    storeApps(distribute(distributionAxis, getSelectedApps()))
+                    ui.showDistribute = false
+                }
+            )
         }
 
         if (ui.showBlanketSet) {
