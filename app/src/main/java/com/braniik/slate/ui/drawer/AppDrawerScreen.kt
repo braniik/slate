@@ -338,7 +338,8 @@ fun AppDrawerScreen(
                 FreescreenBlanketSetDialog(title, selectedCount, onDismiss, { distributionAxis, transform ->
                     var selectedApps = getSelectedApps().map { it.transform() }
 
-                    selectedApps = distribute(distributionAxis, selectedApps)
+                    if (null != distributionAxis)
+                        selectedApps = distribute(distributionAxis, selectedApps)
 
                     storeApps(selectedApps)
 

@@ -10,21 +10,21 @@ private fun toCenter(start: Float, app: HomeScreenApp): Float {
     return start + footprintOf(app) / 2f
 }
 
-fun distribute(axis: String, apps: List<HomeScreenApp>) : List<HomeScreenApp> {
-    if (("none" == axis) || (apps.size < 3))
+fun distribute(axis: Axis, apps: List<HomeScreenApp>) : List<HomeScreenApp> {
+    if (apps.size < 3)
         return apps
 
     // dynamic getter/"setter", based on axis
     val (getPos, withPos) = when (axis) {
-        "horizontally" -> Pair(
+        Axis.X -> Pair(
             { app: HomeScreenApp -> toCenter(app.xPos, app) },
             { app: HomeScreenApp, newX: Float -> app.copy(xPos = fromCenter(newX, app)) }
         )
-        "vertically" -> Pair(
+        Axis.Y -> Pair(
             { app: HomeScreenApp -> toCenter(app.yPos, app) },
             { app: HomeScreenApp, newY: Float -> app.copy(yPos = fromCenter(newY, app)) }
         )
-        else -> throw IllegalArgumentException("Unknown axis: $axis")
+        else -> throw IllegalArgumentException("Invalid axis: $axis")
     }
 
     val sortedApps = apps

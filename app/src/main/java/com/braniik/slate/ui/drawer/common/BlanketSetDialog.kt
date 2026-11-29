@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.braniik.slate.data.HomeScreenApp
+import com.braniik.slate.ui.drawer.freescreen.Axis
 import com.braniik.slate.ui.theme.SlateBackground
 import com.braniik.slate.ui.theme.SlateOnBackground
 import com.braniik.slate.ui.theme.SlateSubtle
@@ -59,7 +60,7 @@ fun FreescreenBlanketSetDialog(
     title: String,
     selectedCount: Int,
     onDismiss: () -> Unit,
-    onApply: (distributionAxis: String, transform: HomeScreenApp.() -> HomeScreenApp) -> Unit
+    onApply: (distributionAxis: Axis?, transform: HomeScreenApp.() -> HomeScreenApp) -> Unit
 ) {
     var iconSize by remember { mutableIntStateOf(56) }
     var showLabel by remember { mutableStateOf(true) }
@@ -71,7 +72,14 @@ fun FreescreenBlanketSetDialog(
         title = title,
         onDismiss = onDismiss,
         onSave = {
-            onApply(distribution) {
+            val axis =
+                if ("horizontally" == distribution)
+                    Axis.X
+                else if ("vertically" == distribution)
+                    Axis.Y
+                else
+                    null
+            onApply(axis) {
                 val shift = (iconSize - iconSizeDp) / 2f
                 copy(
                     iconSizeDp = iconSize,

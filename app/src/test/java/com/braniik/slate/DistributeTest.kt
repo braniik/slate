@@ -1,6 +1,7 @@
 package com.braniik.slate
 
 import com.braniik.slate.data.HomeScreenApp
+import com.braniik.slate.ui.drawer.freescreen.Axis
 import com.braniik.slate.ui.drawer.freescreen.distribute
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -18,19 +19,9 @@ class DistributeTest {
                 app("two", 2f, 2f),
                 app("three", 3f, 3f)
             )
-            distribute("junk", apps)
+            distribute(Axis.Z, apps)
         }
-        assertEquals("Unknown axis: junk", exception.message)
-    }
-
-    @Test
-    fun axisOfNone() {
-        val apps = listOf(
-            app("one", 1f, 1f),
-            app("two", 2f, 2f),
-            app("three", 3f, 3f)
-        )
-        assertEquals(apps, distribute("none", apps))
+        assertEquals("Invalid axis: Z", exception.message)
     }
 
     @Test
@@ -39,7 +30,7 @@ class DistributeTest {
             app("one", 1f, 1f),
             app("two", 2f, 2f)
         )
-        assertEquals(apps, distribute("horizontally", apps))
+        assertEquals(apps, distribute(Axis.X, apps))
     }
 
     @Test
@@ -55,7 +46,7 @@ class DistributeTest {
                 app("two", 5.5f, 6f),
                 app("three", 10f, 3f)
             ),
-            distribute("horizontally", apps)
+            distribute(Axis.X, apps)
         )
     }
 
@@ -74,7 +65,7 @@ class DistributeTest {
                 app("three", 3f, 11f),
                 app("four", 4f, 14f),
             ),
-            distribute("vertically", apps)
+            distribute(Axis.Y, apps)
         )
     }
 
@@ -91,7 +82,7 @@ class DistributeTest {
                 app("two", 5.5f, 6f),
                 app("three", 10f, 3f)
             ),
-            distribute("horizontally", apps)
+            distribute(Axis.X, apps)
         )
     }
 }
