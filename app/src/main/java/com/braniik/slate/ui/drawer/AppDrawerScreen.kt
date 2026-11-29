@@ -42,9 +42,9 @@ import com.braniik.slate.data.saveToolbarPosition
 import com.braniik.slate.data.saveToolbarTitle
 import com.braniik.slate.data.saveWallpaperConfig
 import com.braniik.slate.data.wallpaperConfigFlow
-import com.braniik.slate.ui.drawer.common.FreescreenBlanketSetDialog
-import com.braniik.slate.ui.drawer.common.ListBlanketSetDialog
+import com.braniik.slate.ui.drawer.common.BlanketSetDialog
 import com.braniik.slate.ui.drawer.common.swipeUp
+import com.braniik.slate.ui.drawer.freescreen.DistributeDialog
 import com.braniik.slate.ui.drawer.freescreen.FreescreenEditDialog
 import com.braniik.slate.ui.drawer.freescreen.HomeFreescreen
 import com.braniik.slate.ui.drawer.freescreen.distribute
@@ -157,10 +157,12 @@ fun AppDrawerScreen(
             title = settings.toolbarTitle,
             showPattern = settings.layoutMode == "freescreen",
             patternMode = ui.patternMode,
+            showDistribute = (settings.layoutMode == "freescreen") && (ui.selection.size > 2),
             selectionActive = ui.selection.isNotEmpty(),
             onModeChange = ui::selectMode,
             onSettingsToggle = ui::toggleSettings,
             onPatternToggle = ui::togglePattern,
+            onDistribute = { ui.showDistribute = true },
             onBlanketSet = { ui.showBlanketSet = true }
         )
     }
@@ -309,15 +311,14 @@ fun AppDrawerScreen(
             }
         }
 
-        if (ui.showBlanketSet) {
+        if (ui.showDistribute) {
             val targets = ui.selection
-            val selectedCount = targets.size
-            val title = when (selectedCount) {
+            val title = when (val selectedCount = targets.size) {
                 0 -> "all apps"
                 1 -> "1 app"
                 else -> "$selectedCount apps"
             }
-            val onDismiss = { ui.showBlanketSet = false }
+            val onDismiss = { ui.showDistribute = false }
 
             fun getSelectedApps(): List<HomeScreenApp> {
                 if (targets.isEmpty())
@@ -334,24 +335,25 @@ fun AppDrawerScreen(
                 }
             }
 
-            if (settings.layoutMode == "freescreen") {
-                FreescreenBlanketSetDialog(title, selectedCount, onDismiss, { distributionAxis, transform ->
-                    var selectedApps = getSelectedApps().map { it.transform() }
+            DistributeDialog(title, onDismiss, { distributionAxis ->
+                storeApps(distribute(distributionAxis, getSelectedApps()))
+                ui.showDistribute = false
+            })
+        }
 
-                    if (null != distributionAxis)
-                        selectedApps = distribute(distributionAxis, selectedApps)
-
-                    storeApps(selectedApps)
-
+        if (ui.showBlanketSet) {
+            val targets = ui.selection
+            BlanketSetDialog(
+                isFreescreen = settings.layoutMode == "freescreen",
+                selectedCount = targets.size,
+                onDismiss = { ui.showBlanketSet = false },
+                onApply = { transform ->
+                    homeAppsStore.update { stored ->
+                        stored.map { if (targets.isEmpty() || it.key in targets) it.transform() else it }
+                    }
                     ui.showBlanketSet = false
-                })
-            } else {
-                ListBlanketSetDialog(title, onDismiss, { transform ->
-                    storeApps(getSelectedApps().map { it.transform() })
-
-                    ui.showBlanketSet = false
-                })
-            }
+                }
+            )
         }
 
         if (ui.showWallpaperPicker) {

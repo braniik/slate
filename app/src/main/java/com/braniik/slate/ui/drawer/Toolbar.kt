@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BorderInner
 import androidx.compose.material.icons.filled.Delete
@@ -45,10 +46,12 @@ internal fun Toolbar(
     title: String,
     showPattern: Boolean,
     patternMode: Boolean,
+    showDistribute: Boolean,
     selectionActive: Boolean,
     onModeChange: (HomeMode) -> Unit,
     onSettingsToggle: () -> Unit,
     onPatternToggle: () -> Unit,
+    onDistribute: () -> Unit,
     onBlanketSet: () -> Unit
 ) {
     val actions: @Composable (vertical: Boolean) -> Unit = { vertical ->
@@ -58,10 +61,12 @@ internal fun Toolbar(
             showSettings = showSettings,
             showPattern = showPattern,
             patternMode = patternMode,
+            showDistribute = showDistribute,
             selectionActive = selectionActive,
             onModeChange = onModeChange,
             onSettingsToggle = onSettingsToggle,
             onPatternToggle = onPatternToggle,
+            onDistribute = onDistribute,
             onBlanketSet = onBlanketSet
         )
     }
@@ -192,10 +197,12 @@ private fun ToolbarActions(
     showSettings: Boolean,
     showPattern: Boolean,
     patternMode: Boolean,
+    showDistribute: Boolean,
     selectionActive: Boolean,
     onModeChange: (HomeMode) -> Unit,
     onSettingsToggle: () -> Unit,
     onPatternToggle: () -> Unit,
+    onDistribute: () -> Unit,
     onBlanketSet: () -> Unit
 ) {
     val buttons: @Composable () -> Unit = {
@@ -204,6 +211,10 @@ private fun ToolbarActions(
         ToolbarIcon(Icons.Filled.Edit, "edit", mode == HomeMode.EDITING) { onModeChange(HomeMode.EDITING) }
         if (mode == HomeMode.EDITING && showPattern) {
             ToolbarIcon(Icons.Filled.BorderInner, "guide patterns", patternMode) { onPatternToggle() }
+        }
+        if (mode == HomeMode.EDITING && showDistribute) {
+            // FIXME
+            ToolbarIcon(Icons.Filled.AccountBalance, "distribute", true) { onDistribute() }
         }
         if (mode == HomeMode.EDITING) {
             ToolbarIcon(
