@@ -29,6 +29,7 @@ fun HomeFreescreen(
     guideLines: List<GuideLine>,
     patternMode: Boolean = false,
     selection: Set<String> = emptySet(),
+    onMeasured: (String, Size) -> Unit = {} as (String, Size) -> Unit,
     onSelectionChanged: (Set<String>) -> Unit = {},
     onTap: (HomeScreenApp) -> Unit,
     onLongPress: (HomeScreenApp) -> Unit = {},
@@ -75,7 +76,7 @@ fun HomeFreescreen(
                     guideLines = guideLines,
                     selected = homeApp.key in selection,
                     groupPosition = { group.positionOf(homeApp) },
-                    onMeasured = { group.measured(homeApp.key, it) },
+                    onMeasured = onMeasured,
                     onDragStart = {
                         val container = with(density) {
                             Size(containerSize.width.toDp().value, containerSize.height.toDp().value)

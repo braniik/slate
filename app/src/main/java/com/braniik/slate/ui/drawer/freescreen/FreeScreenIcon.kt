@@ -56,7 +56,7 @@ internal fun FreescreenIcon(
     guideLines: List<GuideLine> = emptyList(),
     selected: Boolean = false,
     groupPosition: () -> Offset? = { null },
-    onMeasured: (Size) -> Unit = {},
+    onMeasured: (String, Size) -> Unit = {} as (String, Size) -> Unit,
     onDragStart: () -> Rect? = { null },
     onDragDelta: (Offset) -> Unit = {},
     onTap: () -> Unit,
@@ -92,7 +92,7 @@ internal fun FreescreenIcon(
             .onSizeChanged {
                 measuredWidthDp = with(density) { it.width.toDp().value }
                 measuredHeightDp = with(density) { it.height.toDp().value }
-                onMeasured(Size(measuredWidthDp, measuredHeightDp))
+                onMeasured(homeApp.key, Size(measuredWidthDp, measuredHeightDp))
             }
             .offset {
                 val at = groupPosition() ?: Offset(localX, localY)

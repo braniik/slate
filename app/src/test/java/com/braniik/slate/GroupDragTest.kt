@@ -6,6 +6,7 @@ import androidx.compose.ui.geometry.Size
 import com.braniik.slate.data.HomeScreenApp
 import com.braniik.slate.ui.drawer.freescreen.GroupDrag
 import com.braniik.slate.ui.drawer.freescreen.groupDeltaBounds
+import com.braniik.slate.ui.drawer.iconMeasured
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -17,7 +18,7 @@ class GroupDragTest {
         HomeScreenApp(packageName = pkg, xPos = x, yPos = y)
 
     private fun measuredGroup(vararg apps: HomeScreenApp) = GroupDrag().apply {
-        apps.forEach { measured("${it.packageName}:0", Size(40f, 40f)) }
+        apps.forEach { iconMeasured("${it.packageName}:0", Size(40f, 40f)) }
     }
 
     @Test

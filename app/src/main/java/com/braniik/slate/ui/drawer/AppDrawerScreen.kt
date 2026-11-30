@@ -18,6 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -48,6 +49,7 @@ import com.braniik.slate.ui.drawer.freescreen.DistributeDialog
 import com.braniik.slate.ui.drawer.freescreen.FreescreenEditDialog
 import com.braniik.slate.ui.drawer.freescreen.HomeFreescreen
 import com.braniik.slate.ui.drawer.freescreen.distribute
+import com.braniik.slate.ui.drawer.freescreen.footprintOf
 import com.braniik.slate.ui.drawer.list.HomeList
 import com.braniik.slate.ui.drawer.list.ListEditDialog
 import com.braniik.slate.ui.drawer.settings.SlateSettingsSheet
@@ -55,6 +57,12 @@ import com.braniik.slate.ui.drawer.settings.WallpaperPicker
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+
+val iconSizes = HashMap<String, Size>()
+
+fun iconMeasured(key: String, size: Size) {
+    iconSizes[key] = size
+}
 
 @Composable
 fun AppDrawerScreen(
@@ -232,6 +240,7 @@ fun AppDrawerScreen(
                     guideLines = guideLines,
                     patternMode = ui.patternMode,
                     selection = ui.selection,
+                    onMeasured = { key, size -> iconMeasured(key, size) },
                     onSelectionChanged = { ui.selection = it },
                     onTap = onTap,
                     onLongPress = onLongPress,
