@@ -1,44 +1,50 @@
 package com.braniik.slate.ui.drawer.freescreen
 
+import androidx.compose.ui.geometry.Size
 import com.braniik.slate.data.HomeScreenApp
 
-private fun fromCenter(center: Float, app: HomeScreenApp): Float {
-    return center - footprintOf(app) / 2f
+private data class SizedIcon(
+    val app: HomeScreenApp,
+    val position: Float,
+    val size: Float
+) {
+    val center: Float get() = position + (size / 2f)
+
+    fun withCenter(
+        center: Float,
+        updatePos: (HomeScreenApp, Float) -> HomeScreenApp
+    ): HomeScreenApp {
+        return updatePos(app, center - (size / 2f))
+    }
 }
 
-private fun toCenter(start: Float, app: HomeScreenApp): Float {
-    return start + footprintOf(app) / 2f
-}
+fun distribute(axis: Axis, appToSizeMap: Map<HomeScreenApp, Size>): List<HomeScreenApp> {
+    if (appToSizeMap.size < 3)
+        return appToSizeMap.keys.toList()
 
-fun distribute(axis: Axis, apps: List<HomeScreenApp>) : List<HomeScreenApp> {
-    if (apps.size < 3)
-        return apps
-
-    // dynamic getter/"setter", based on axis
-    val (getPos, withPos) = when (axis) {
-        Axis.X -> Pair(
-            { app: HomeScreenApp -> toCenter(app.xPos, app) },
-            { app: HomeScreenApp, newX: Float -> app.copy(xPos = fromCenter(newX, app)) }
-        )
-        Axis.Y -> Pair(
-            { app: HomeScreenApp -> toCenter(app.yPos, app) },
-            { app: HomeScreenApp, newY: Float -> app.copy(yPos = fromCenter(newY, app)) }
-        )
+    val (getPos, getSize, withPos) = when (axis) {
+        Axis.X -> Triple(HomeScreenApp::xPos, Size::width) { app: HomeScreenApp, x: Float -> app.copy(xPos = x) }
+        Axis.Y -> Triple(HomeScreenApp::yPos, Size::height) { app: HomeScreenApp, y: Float -> app.copy(yPos = y) }
         else -> throw IllegalArgumentException("Invalid axis: $axis")
     }
 
-    val sortedApps = apps
-        // sort by relevant coordinate position
-        .sortedBy(getPos)
-    val n = sortedApps.size - 1
-    val firstPos = getPos(sortedApps.first())
-    val spacing = (getPos(sortedApps.last()) - firstPos) / n
+    val sortedItems = appToSizeMap.map { (app, size) ->
+        SizedIcon(
+            app = app,
+            position = getPos(app),
+            size = getSize(size)
+        )
+    }.sortedBy(SizedIcon::center)
 
-    return sortedApps.mapIndexed { i, app ->
-        // skip first and last app in the list
-        if (i in 1 until n)
-            withPos(app, firstPos + (i * spacing))
-        else
-            app
+    val lastIndex = sortedItems.lastIndex
+    val firstCenter = sortedItems.first().center
+    val spacing = (sortedItems.last().center - firstCenter) / lastIndex
+
+    return sortedItems.mapIndexed { i, icon ->
+        if (i in 1 until lastIndex) {
+            icon.withCenter(firstCenter + (i * spacing), withPos)
+        } else {
+            icon.app
+        }
     }
 }

@@ -343,11 +343,15 @@ fun AppDrawerScreen(
                 }
             }
 
+            val appToSizeMap = getSelectedApps().associateWith {
+                val footprint = footprintOf(it)
+                iconSizes[it.key] ?: Size(footprint, footprint)
+            }
             DistributeDialog(
                 title,
                 onDismiss = { ui.showDistribute = false },
                 onApply = { distributionAxis ->
-                    storeApps(distribute(distributionAxis, getSelectedApps()))
+                    storeApps(distribute(distributionAxis, appToSizeMap))
                     ui.showDistribute = false
                 }
             )
