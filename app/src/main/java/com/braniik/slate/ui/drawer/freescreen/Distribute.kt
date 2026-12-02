@@ -25,7 +25,6 @@ fun distribute(axis: Axis, appToSizeMap: Map<HomeScreenApp, Size>): List<HomeScr
     val (getPos, getSize, withPos) = when (axis) {
         Axis.X -> Triple(HomeScreenApp::xPos, Size::width) { app: HomeScreenApp, x: Float -> app.copy(xPos = x) }
         Axis.Y -> Triple(HomeScreenApp::yPos, Size::height) { app: HomeScreenApp, y: Float -> app.copy(yPos = y) }
-        else -> throw IllegalArgumentException("Invalid axis: $axis")
     }
 
     val sortedItems = appToSizeMap.map { (app, size) ->

@@ -13,19 +13,6 @@ class DistributeTest {
         HomeScreenApp(packageName = pkg, xPos = x, yPos = y)
 
     @Test
-    fun invalidAxis() {
-        val exception = assertThrows(IllegalArgumentException::class.java) {
-            val appsMap = mapOf(
-                app("one", 1f, 1f) to Size(1f, 1f),
-                app("two", 2f, 2f) to Size(2f, 2f),
-                app("three", 3f, 3f) to Size(3f, 3f)
-            )
-            distribute(Axis.Z, appsMap)
-        }
-        assertEquals("Invalid axis: Z", exception.message)
-    }
-
-    @Test
     fun lessThanThreeApps() {
         val appsMap = mapOf(
             app("one", 1f, 1f) to Size(1f, 1f),
