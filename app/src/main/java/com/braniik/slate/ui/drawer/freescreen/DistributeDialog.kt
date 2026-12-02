@@ -2,8 +2,6 @@ package com.braniik.slate.ui.drawer.freescreen
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
@@ -15,16 +13,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.braniik.slate.ui.drawer.common.EditDialogShell
 import com.braniik.slate.ui.drawer.common.OptionLabel
 import com.braniik.slate.ui.theme.SlateOnBackground
 import com.braniik.slate.ui.theme.SlateSubtle
-import com.composables.icons.lucide.AlignHorizontalDistributeCenter
-import com.composables.icons.lucide.AlignVerticalDistributeCenter
-import com.composables.icons.lucide.Lucide
 
 private val segmentedButtonColors
     @Composable get() = SegmentedButtonDefaults.colors(
@@ -38,8 +32,7 @@ private val segmentedButtonColors
 
 private data class DistributionOption(
     val axis: Axis,
-    val label: String,
-    val icon: ImageVector
+    val label: String
 )
 
 @Composable
@@ -52,13 +45,11 @@ fun DistributeDialog(
         listOf(
             DistributionOption(
                 Axis.X,
-                "horizontally",
-                Lucide.AlignHorizontalDistributeCenter
+                "horizontally"
             ),
             DistributionOption(
                 Axis.Y,
-                "vertically",
-                Lucide.AlignVerticalDistributeCenter
+                "vertically"
             )
         )
     }
@@ -88,13 +79,6 @@ fun DistributeDialog(
                     onClick = { selectedAxis = option.axis },
                     selected = isSelected,
                     colors = segmentedButtonColors,
-                    icon = {
-                        Icon(
-                            imageVector = option.icon,
-                            contentDescription = null,
-                            modifier = Modifier.size(SegmentedButtonDefaults.IconSize)
-                        )
-                    },
                     label = {
                         Text(
                             text = option.label,

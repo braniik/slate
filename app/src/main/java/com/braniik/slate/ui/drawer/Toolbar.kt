@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BorderInner
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.HorizontalDistribute
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
@@ -36,8 +37,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.braniik.slate.data.LocalToolbarTextColor
-import com.composables.icons.lucide.AlignHorizontalDistributeCenter
-import com.composables.icons.lucide.Lucide
 
 @Composable
 internal fun Toolbar(
@@ -214,7 +213,7 @@ private fun ToolbarActions(
             ToolbarIcon(Icons.Filled.BorderInner, "guide patterns", patternMode) { onPatternToggle() }
         }
         if (mode == HomeMode.EDITING && showDistribute) {
-            ToolbarIcon(Lucide.AlignHorizontalDistributeCenter, "distribute", true) { onDistribute() }
+            ToolbarIcon(Icons.Filled.HorizontalDistribute, "distribute", true) { onDistribute() }
         }
         if (mode == HomeMode.EDITING) {
             ToolbarIcon(
