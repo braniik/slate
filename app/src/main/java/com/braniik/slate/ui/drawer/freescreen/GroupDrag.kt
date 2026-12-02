@@ -8,9 +8,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import com.braniik.slate.data.HomeScreenApp
 import com.braniik.slate.data.key
-import com.braniik.slate.ui.drawer.iconSizes
 
-internal class GroupDrag {
+internal class GroupDrag(val iconSizes: HashMap<String, Size>) {
     private var origins by mutableStateOf<Map<String, Offset>>(emptyMap())
     private var delta by mutableStateOf(Offset.Zero)
 

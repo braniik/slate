@@ -58,12 +58,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-val iconSizes = HashMap<String, Size>()
-
-fun iconMeasured(key: String, size: Size) {
-    iconSizes[key] = size
-}
-
 @Composable
 fun AppDrawerScreen(
     settings: LauncherSettings,
@@ -87,6 +81,8 @@ fun AppDrawerScreen(
 
     val homeAppsStore = remember { HomeAppsStore(context, scope) }
     val homeApps by homeAppsStore.apps.collectAsState()
+
+    val iconSizes = remember { HashMap<String, Size>() }
 
     LaunchedEffect(allApps) {
         val apps = allApps ?: return@LaunchedEffect
@@ -240,7 +236,7 @@ fun AppDrawerScreen(
                     guideLines = guideLines,
                     patternMode = ui.patternMode,
                     selection = ui.selection,
-                    onMeasured = { key, size -> iconMeasured(key, size) },
+                    iconSizes = iconSizes,
                     onSelectionChanged = { ui.selection = it },
                     onTap = onTap,
                     onLongPress = onLongPress,
@@ -345,7 +341,7 @@ fun AppDrawerScreen(
 
             val appToSizeMap = getSelectedApps().associateWith {
                 val footprint = footprintOf(it)
-                iconSizes[it.key] ?: Size(footprint, footprint)
+                Size(iconSizes[it.key]?.width ?: footprint, footprint)
             }
             DistributeDialog(
                 title,

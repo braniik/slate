@@ -29,7 +29,7 @@ fun HomeFreescreen(
     guideLines: List<GuideLine>,
     patternMode: Boolean = false,
     selection: Set<String> = emptySet(),
-    onMeasured: (String, Size) -> Unit = {} as (String, Size) -> Unit,
+    iconSizes: HashMap<String, Size>,
     onSelectionChanged: (Set<String>) -> Unit = {},
     onTap: (HomeScreenApp) -> Unit,
     onLongPress: (HomeScreenApp) -> Unit = {},
@@ -40,7 +40,7 @@ fun HomeFreescreen(
     val density = LocalDensity.current
     var containerSize by remember { mutableStateOf(IntSize.Zero) }
     val marquee = rememberMarqueeState()
-    val group = remember { GroupDrag() }
+    val group = remember { GroupDrag(iconSizes) }
 
     val editing = mode == HomeMode.EDITING
     val iconMode = if (patternMode) HomeMode.NORMAL else mode
@@ -75,8 +75,8 @@ fun HomeFreescreen(
                     mode = iconMode,
                     guideLines = guideLines,
                     selected = homeApp.key in selection,
+                    iconSizes = iconSizes,
                     groupPosition = { group.positionOf(homeApp) },
-                    onMeasured = onMeasured,
                     onDragStart = {
                         val container = with(density) {
                             Size(containerSize.width.toDp().value, containerSize.height.toDp().value)
