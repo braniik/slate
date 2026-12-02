@@ -318,16 +318,8 @@ fun AppDrawerScreen(
 
         if (ui.showDistribute) {
             val targets = ui.selection
-            val title = when (val selectedCount = targets.size) {
-                0 -> "all apps"
-                1 -> "1 app"
-                else -> "$selectedCount apps"
-            }
 
             fun getSelectedApps(): List<HomeScreenApp> {
-                if (targets.isEmpty())
-                    return homeApps
-
                 return homeApps.filter { it.key in targets }
             }
 
@@ -344,7 +336,7 @@ fun AppDrawerScreen(
                 Size(iconSizes[it.key]?.width ?: footprint, footprint)
             }
             DistributeDialog(
-                title,
+                "${targets.size} apps",
                 onDismiss = { ui.showDistribute = false },
                 onApply = { distributionAxis ->
                     storeApps(distribute(distributionAxis, appToSizeMap))
