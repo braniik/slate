@@ -29,8 +29,7 @@ Slate has one job: **it launches apps.** Everything in the codebase either serve
 - Any dependency that drags in Google Play Services.
 - A grid layout with fixed slots. Freescreen is the most important and central part of the project.
 
-If you are unsure whether an idea fits, open an issue before writing code. I would much rather green light something up front than turn down a finished PR. That already took effort.
-
+If you are unsure whether an idea fits, open an issue before writing code. I would much rather green light something up front than turn down a finished PR that already took effort.
 
 ## How to contribute
 
@@ -61,6 +60,7 @@ Unit tests live in `app/src/test/java/com/braniik/slate/` and cover the logic th
 
 ```
 ├── AppSearchTest.kt               — match ranking, fuzzy matching, and when a query launches an app
+├── DistributeTest.kt              — even spacing, keeping both ends, any input order
 ├── GroupDragTest.kt               — group drag: edge limits, solo drags, followers copying the lead
 ├── GuidePatternTest.kt            — guide regions, halving, no duplicate guides
 ├── MarqueeSelectionTest.kt        — which icons a selection box catches

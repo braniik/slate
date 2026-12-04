@@ -1,5 +1,15 @@
 # Slate Changelog
 
+## 1.2.3 → 1.3
+
+**1.3** brings distribute, the second feature from a contributor:
+
+- **Distribute:** In freescreen edit mode, select 3 or more icons and a distribute button appears in the toolbar.
+Pick horizontally or vertically, and the icons between the two outermost ones are spaced so their centers are evenly apart.
+The outermost icons stay where they are, so nothing gets pushed off screen.
+Horizontal spacing accounts for labels wider than their icon. Vertical spacing uses the icon itself, the same center guide lines snap to.
+Requested and built by @mjlongfl (#9, #12).
+
 ## 1.2.2 → 1.2.3
  
 **1.2.3** is a bugfix release for the system wallpaper mode:

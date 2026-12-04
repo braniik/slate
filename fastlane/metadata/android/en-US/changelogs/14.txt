@@ -1,0 +1,4 @@
+1.3 adds distribute.
+
+Select 3 or more icons in freescreen edit mode, tap the distribute button, and their centers are spaced evenly, horizontally or vertically. 
+The two outermost icons stay put. Thanks to mjlongfl for building it.

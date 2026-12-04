@@ -5,7 +5,6 @@ import com.braniik.slate.data.HomeScreenApp
 import com.braniik.slate.ui.drawer.freescreen.Axis
 import com.braniik.slate.ui.drawer.freescreen.distribute
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertThrows
 import org.junit.Test
 
 class DistributeTest {

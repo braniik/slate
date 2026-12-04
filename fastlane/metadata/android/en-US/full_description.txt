@@ -3,7 +3,7 @@ Slate is a minimal launcher built on one idea: you just launch apps. No widgets,
 Freescreen mode is the centerpiece: your home screen is a blank slate where icons live at any coordinate, not in a grid. 
 Pull guide lines from the screen edges when you want structure, icons snap to them and slide along them. 
 
-Prefer ordered rows? List mode gives you a vertical or horizontal scrolling list with drag-to-reorder.
+Prefer ordered rows? List mode gives you a vertical or horizontal scrolling list with drag-to-reorder, though not the primary focus of Slate.
 
 Features:
 
@@ -17,5 +17,6 @@ Features:
 - Per-app customization: icon size, shape (round, square, squircle, hexagon, octagon), rotation, labels
 - Icon pack support (ADW, Nova, Apex, GO, Tesla formats)
 - Blanket-set or multi-select to restyle and move many icons at once
+- Distribute selected icons evenly, horizontally or vertically
 
 Everything is stored on-device. Free and open source under the MIT license.

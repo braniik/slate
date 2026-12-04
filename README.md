@@ -35,6 +35,7 @@ Freescreen mode is the centerpiece: your home screen is a blank **slate** where 
 - **Work profiles:** Apps from managed profiles (Shelter, Island) appear alongside personal apps, badged with the system work indicator, and launch into the right profile.
 - **Blanket-set:** Apply icon size, shape, rotation, or label settings to every app at once.
 - **Multi-select:** In freescreen edit mode, drag a box across empty canvas to select several icons, then set their properties in one go. Tap icons to add or drop them from the selection. Drag any selected icon and the whole group moves with it.
+- **Distribute:** With 3 or more icons selected in freescreen edit mode, space their centers evenly, horizontally or vertically while the two outermost icons stay put.
 - **Guide patterns:** In freescreen edit mode, tap a region and halve it. Symmetry without measuring by eye.
 - **Search when adding:** Filter the app picker.
 - **Swipe up to search (opt-in):** Turn it on under **swipe up** in settings. Swipe up on home, type part of a name, and the app opens as soon as only one matches.
@@ -50,6 +51,7 @@ Freescreen mode is the centerpiece: your home screen is a blank **slate** where 
 | Border | Guide patterns | Appears in freescreen edit mode. Tap a region to halve it vertically or horizontally |
 | Bin | Deleting | Tap an app to remove it from the home screen |
 | Cog | Settings | Switch layout mode, change list orientation, set toolbar position, set the swipe up action, customize wallpaper, select icon pack |
+| Distribute | Distribute | Appears in freescreen edit mode with 3 or more icons selected. Space their centers evenly, horizontally or vertically |
 | Tune | Blanket-set | Appears in edit mode. Set icon size/shape/rotation/labels for every app at once, or for just the current multiselection |
 
 ## Installation
@@ -122,6 +124,9 @@ git clone https://github.com/braniik/slate.git
     │   │   ├── SearchField.kt      — single-line input tinted by the wallpaper's own foreground
     │   │   └── SwipeUp.kt          — swipe-up gesture modifier that lets taps and scrolls pass through
     │   ├── freescreen/
+    │   │   ├── Axis.kt                 — X or Y, the direction to distribute along
+    │   │   ├── Distribute.kt           — spaces centers evenly between the two outermost icons
+    │   │   ├── DistributeDialog.kt     — pick horizontally or vertically
     │   │   ├── FreeScreenIcon.kt       — draggable icon (edit mode), AxisSnap handles guide line snapping per axis
     │   │   ├── FreescreenEditDialog.kt — per-icon size, shape, rotation, and label toggle
     │   │   ├── GroupDrag.kt            — moves a multi-selection as one, stopping where its outermost icon meets an edge
@@ -168,7 +173,7 @@ git clone https://github.com/braniik/slate.git
 - [x] 1.2.1 — Vertical toolbar title fix, the first contribution
 - [x] 1.2.2 — Higher contrast in settings and over the wallpaper
 - [x] 1.2.3 — Readable toolbar on dark system wallpapers with bright accents
-- [ ] 1.3 — Distribute: space selected freescreen icons evenly
+- [x] 1.3 — Distribute: space selected freescreen icons evenly
 
 ## Contributing
 
