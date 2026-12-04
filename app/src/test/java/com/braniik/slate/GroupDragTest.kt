@@ -16,8 +16,8 @@ class GroupDragTest {
     private fun app(pkg: String, x: Float, y: Float) =
         HomeScreenApp(packageName = pkg, xPos = x, yPos = y)
 
-    private fun measuredGroup(vararg apps: HomeScreenApp) = GroupDrag().apply {
-        apps.forEach { measured("${it.packageName}:0", Size(40f, 40f)) }
+    private fun measuredGroup(vararg apps: HomeScreenApp) = GroupDrag(HashMap()).apply {
+        apps.forEach { iconSizes["${it.packageName}:0"] = Size(40f, 40f) }
     }
 
     @Test
@@ -47,7 +47,7 @@ class GroupDragTest {
     @Test
     fun aSelectionOfOneIsStillASoloDrag() {
         val a = app("a", 0f, 0f)
-        assertNull(GroupDrag().begin(a, setOf("a:0"), listOf(a), screen))
+        assertNull(GroupDrag(HashMap()).begin(a, setOf("a:0"), listOf(a), screen))
     }
 
     @Test

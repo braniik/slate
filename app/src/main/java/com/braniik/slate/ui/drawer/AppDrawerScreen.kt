@@ -18,6 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -44,8 +45,11 @@ import com.braniik.slate.data.saveWallpaperConfig
 import com.braniik.slate.data.wallpaperConfigFlow
 import com.braniik.slate.ui.drawer.common.BlanketSetDialog
 import com.braniik.slate.ui.drawer.common.swipeUp
+import com.braniik.slate.ui.drawer.freescreen.DistributeDialog
 import com.braniik.slate.ui.drawer.freescreen.FreescreenEditDialog
 import com.braniik.slate.ui.drawer.freescreen.HomeFreescreen
+import com.braniik.slate.ui.drawer.freescreen.distribute
+import com.braniik.slate.ui.drawer.freescreen.footprintOf
 import com.braniik.slate.ui.drawer.list.HomeList
 import com.braniik.slate.ui.drawer.list.ListEditDialog
 import com.braniik.slate.ui.drawer.settings.SlateSettingsSheet
@@ -77,6 +81,8 @@ fun AppDrawerScreen(
 
     val homeAppsStore = remember { HomeAppsStore(context, scope) }
     val homeApps by homeAppsStore.apps.collectAsState()
+
+    val iconSizes = remember { HashMap<String, Size>() }
 
     LaunchedEffect(allApps) {
         val apps = allApps ?: return@LaunchedEffect
@@ -155,10 +161,12 @@ fun AppDrawerScreen(
             title = settings.toolbarTitle,
             showPattern = settings.layoutMode == "freescreen",
             patternMode = ui.patternMode,
+            showDistribute = (settings.layoutMode == "freescreen") && (ui.selection.size > 2),
             selectionActive = ui.selection.isNotEmpty(),
             onModeChange = ui::selectMode,
             onSettingsToggle = ui::toggleSettings,
             onPatternToggle = ui::togglePattern,
+            onDistribute = { ui.showDistribute = true },
             onBlanketSet = { ui.showBlanketSet = true }
         )
     }
@@ -228,6 +236,7 @@ fun AppDrawerScreen(
                     guideLines = guideLines,
                     patternMode = ui.patternMode,
                     selection = ui.selection,
+                    iconSizes = iconSizes,
                     onSelectionChanged = { ui.selection = it },
                     onTap = onTap,
                     onLongPress = onLongPress,
@@ -305,6 +314,35 @@ fun AppDrawerScreen(
             } else {
                 ListEditDialog(app, info, onDismiss = { ui.editingKey = null }, onSave = onSave)
             }
+        }
+
+        if (ui.showDistribute) {
+            val targets = ui.selection
+
+            fun getSelectedApps(): List<HomeScreenApp> {
+                return homeApps.filter { it.key in targets }
+            }
+
+            fun storeApps(apps: List<HomeScreenApp>) {
+                val appsMap = apps.associateBy { it.key }
+
+                homeAppsStore.update { stored ->
+                    stored.map { app -> appsMap[app.key] ?: app }
+                }
+            }
+
+            val appToSizeMap = getSelectedApps().associateWith {
+                val footprint = footprintOf(it)
+                Size(iconSizes[it.key]?.width ?: footprint, footprint)
+            }
+            DistributeDialog(
+                "${targets.size} apps",
+                onDismiss = { ui.showDistribute = false },
+                onApply = { distributionAxis ->
+                    storeApps(distribute(distributionAxis, appToSizeMap))
+                    ui.showDistribute = false
+                }
+            )
         }
 
         if (ui.showBlanketSet) {

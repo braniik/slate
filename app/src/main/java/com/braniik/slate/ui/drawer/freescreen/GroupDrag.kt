@@ -9,14 +9,9 @@ import androidx.compose.ui.geometry.Size
 import com.braniik.slate.data.HomeScreenApp
 import com.braniik.slate.data.key
 
-internal class GroupDrag {
+internal class GroupDrag(val iconSizes: HashMap<String, Size>) {
     private var origins by mutableStateOf<Map<String, Offset>>(emptyMap())
     private var delta by mutableStateOf(Offset.Zero)
-    private val sizes = HashMap<String, Size>()
-
-    fun measured(key: String, size: Size) {
-        sizes[key] = size
-    }
 
     fun begin(
         lead: HomeScreenApp,
@@ -50,9 +45,13 @@ internal class GroupDrag {
     }
 
     private fun boxOf(app: HomeScreenApp): Rect {
-        val footprint = app.iconSizeDp + 2 * ICON_PADDING_DP
-        return Rect(Offset(app.xPos, app.yPos), sizes[app.key] ?: Size(footprint, footprint))
+        val footprint = footprintOf(app)
+        return Rect(Offset(app.xPos, app.yPos), iconSizes[app.key] ?: Size(footprint, footprint))
     }
+}
+
+fun footprintOf(app: HomeScreenApp): Float {
+    return app.iconSizeDp + 2 * ICON_PADDING_DP
 }
 
 internal fun groupDeltaBounds(boxes: List<Rect>, width: Float, height: Float): Rect {

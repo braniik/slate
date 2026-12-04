@@ -18,6 +18,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BorderInner
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.HorizontalDistribute
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
@@ -45,10 +46,12 @@ internal fun Toolbar(
     title: String,
     showPattern: Boolean,
     patternMode: Boolean,
+    showDistribute: Boolean,
     selectionActive: Boolean,
     onModeChange: (HomeMode) -> Unit,
     onSettingsToggle: () -> Unit,
     onPatternToggle: () -> Unit,
+    onDistribute: () -> Unit,
     onBlanketSet: () -> Unit
 ) {
     val actions: @Composable (vertical: Boolean) -> Unit = { vertical ->
@@ -58,10 +61,12 @@ internal fun Toolbar(
             showSettings = showSettings,
             showPattern = showPattern,
             patternMode = patternMode,
+            showDistribute = showDistribute,
             selectionActive = selectionActive,
             onModeChange = onModeChange,
             onSettingsToggle = onSettingsToggle,
             onPatternToggle = onPatternToggle,
+            onDistribute = onDistribute,
             onBlanketSet = onBlanketSet
         )
     }
@@ -192,10 +197,12 @@ private fun ToolbarActions(
     showSettings: Boolean,
     showPattern: Boolean,
     patternMode: Boolean,
+    showDistribute: Boolean,
     selectionActive: Boolean,
     onModeChange: (HomeMode) -> Unit,
     onSettingsToggle: () -> Unit,
     onPatternToggle: () -> Unit,
+    onDistribute: () -> Unit,
     onBlanketSet: () -> Unit
 ) {
     val buttons: @Composable () -> Unit = {
@@ -204,6 +211,9 @@ private fun ToolbarActions(
         ToolbarIcon(Icons.Filled.Edit, "edit", mode == HomeMode.EDITING) { onModeChange(HomeMode.EDITING) }
         if (mode == HomeMode.EDITING && showPattern) {
             ToolbarIcon(Icons.Filled.BorderInner, "guide patterns", patternMode) { onPatternToggle() }
+        }
+        if (mode == HomeMode.EDITING && showDistribute) {
+            ToolbarIcon(Icons.Filled.HorizontalDistribute, "distribute", true) { onDistribute() }
         }
         if (mode == HomeMode.EDITING) {
             ToolbarIcon(

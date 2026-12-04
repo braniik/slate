@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 class HomeUiState {
     var mode by mutableStateOf(HomeMode.NORMAL)
     var showSettings by mutableStateOf(false)
+    var showDistribute by mutableStateOf(false)
     var showBlanketSet by mutableStateOf(false)
     var showWallpaperPicker by mutableStateOf(false)
     var editingKey by mutableStateOf<String?>(null)
