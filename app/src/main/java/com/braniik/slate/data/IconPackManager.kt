@@ -11,8 +11,7 @@ import org.xmlpull.v1.XmlPullParserFactory
 
 data class InstalledIconPack(
     val packageName: String,
-    val label: String,
-    val icon: Drawable
+    val label: String
 )
 
 private val ICON_PACK_ACTIONS = listOf(
@@ -38,8 +37,7 @@ fun discoverIconPacks(context: Context): List<InstalledIconPack> {
                 val appInfo = pm.getApplicationInfo(pkg, 0)
                 packs.add(InstalledIconPack(
                     packageName = pkg,
-                    label = pm.getApplicationLabel(appInfo).toString(),
-                    icon = pm.getApplicationIcon(appInfo)
+                    label = pm.getApplicationLabel(appInfo).toString()
                 ))
             } catch (_: Exception) {}
         }

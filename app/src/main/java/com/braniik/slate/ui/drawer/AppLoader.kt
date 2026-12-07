@@ -24,16 +24,18 @@ class AppInfo(
     val packageName: String,
     val userSerial: Long,
     val user: UserHandle,
-    private val icon: Drawable,
+    private val loadIcon: () -> Drawable,
     private val badge: ((Bitmap, Int) -> Bitmap)?
 ) {
-    val key: String get() = "$packageName:$userSerial"
+    val key: String = "$packageName:$userSerial"
 
     private val rendered = HashMap<Int, ImageBitmap>()
 
+    fun cachedBitmap(sizePx: Int): ImageBitmap? = synchronized(rendered) { rendered[sizePx] }
+
     fun bitmap(sizePx: Int): ImageBitmap = synchronized(rendered) {
         rendered.getOrPut(sizePx) {
-            val bitmap = icon.toUnmaskedBitmap(sizePx)
+            val bitmap = loadIcon().toUnmaskedBitmap(sizePx)
             (badge?.invoke(bitmap, sizePx) ?: bitmap).asImageBitmap()
         }
     }
@@ -77,7 +79,7 @@ suspend fun loadApps(context: Context, iconPackPackage: String): List<AppInfo> =
                     packageName = pkg,
                     userSerial = serial,
                     user = user,
-                    icon = iconPackManager?.getIcon(pkg) ?: activity.getIcon(0),
+                    loadIcon = { iconPackManager?.getIcon(pkg) ?: activity.getIcon(0) },
                     badge = badge
                 )
             }

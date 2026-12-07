@@ -1,5 +1,15 @@
 # Slate Changelog
 
+## 1.3 → 1.3.1
+ 
+**1.3.1** is a memory optimisation release without new features:
+ 
+- **Lower memory use:** Slate kept the original icon of every installed app in memory, including apps that aren't on the home screen.
+Those originals are decoded larger than anything Slate draws, so they cost far more than the icons themselves. Slate now loads an icon only to draw it at the size it's shown, keeps that, and lets the original go.
+- **Icons render in the background:** Icons are drawn off the main thread, so cold start stays as fast as before.
+Installing or updating an app no longer redraws the home screen on the main thread either: each icon stays up until its new version is ready.
+- **Smaller cleanups:** Settings no longer loads the icons of installed icon packs, which it never showed, and the home screen creates less short-lived garbage while it redraws.
+
 ## 1.2.3 → 1.3
 
 **1.3** brings distribute, the second feature from a contributor:

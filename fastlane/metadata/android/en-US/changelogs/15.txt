@@ -1,0 +1,4 @@
+1.3.1 lowers memory use.
+
+Slate kept the full-size original icon of every installed app in memory, even apps not on the home screen.
+It now keeps each icon only at the size it's drawn, and draws icons in the background so start-up stays fast.

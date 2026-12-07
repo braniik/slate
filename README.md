@@ -174,6 +174,7 @@ git clone https://github.com/braniik/slate.git
 - [x] 1.2.2 — Higher contrast in settings and over the wallpaper
 - [x] 1.2.3 — Readable toolbar on dark system wallpapers with bright accents
 - [x] 1.3 — Distribute: space selected freescreen icons evenly
+- [x] 1.3.1 — Lower memory use: icons are kept only at the size they are drawn
 
 ## Contributing
 

@@ -67,8 +67,8 @@ fun SlateApp(homeResetSignal: Int) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    val settings by context.launcherSettingsFlow().collectAsState(initial = null)
-    val wallpaper by context.wallpaperConfigFlow().collectAsState(initial = WallpaperConfig(mode = "system"))
+    val settings by remember { context.launcherSettingsFlow() }.collectAsState(initial = null)
+    val wallpaper by remember { context.wallpaperConfigFlow() }.collectAsState(initial = WallpaperConfig(mode = "system"))
 
     var imageBitmap by remember { mutableStateOf<ImageBitmap?>(null) }
     LaunchedEffect(wallpaper.mode, wallpaper.imagePath) {
