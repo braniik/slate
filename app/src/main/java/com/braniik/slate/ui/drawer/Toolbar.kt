@@ -206,14 +206,11 @@ private fun ToolbarActions(
     onBlanketSet: () -> Unit
 ) {
     val buttons: @Composable () -> Unit = {
-        ToolbarIcon(Icons.Filled.Settings, "settings", showSettings) { onSettingsToggle() }
-        ToolbarIcon(Icons.Filled.Add, "add", mode == HomeMode.ADDING) { onModeChange(HomeMode.ADDING) }
-        ToolbarIcon(Icons.Filled.Edit, "edit", mode == HomeMode.EDITING) { onModeChange(HomeMode.EDITING) }
-        if (mode == HomeMode.EDITING && showPattern) {
-            ToolbarIcon(Icons.Filled.BorderInner, "guide patterns", patternMode) { onPatternToggle() }
-        }
         if (mode == HomeMode.EDITING && showDistribute) {
             ToolbarIcon(Icons.Filled.HorizontalDistribute, "distribute", true) { onDistribute() }
+        }
+        if (mode == HomeMode.EDITING && showPattern) {
+            ToolbarIcon(Icons.Filled.BorderInner, "guide patterns", patternMode) { onPatternToggle() }
         }
         if (mode == HomeMode.EDITING) {
             ToolbarIcon(
@@ -222,6 +219,9 @@ private fun ToolbarActions(
                 selectionActive
             ) { onBlanketSet() }
         }
+        ToolbarIcon(Icons.Filled.Settings, "settings", showSettings) { onSettingsToggle() }
+        ToolbarIcon(Icons.Filled.Add, "add", mode == HomeMode.ADDING) { onModeChange(HomeMode.ADDING) }
+        ToolbarIcon(Icons.Filled.Edit, "edit", mode == HomeMode.EDITING) { onModeChange(HomeMode.EDITING) }
         ToolbarIcon(Icons.Filled.Delete, "remove", mode == HomeMode.DELETING) { onModeChange(HomeMode.DELETING) }
     }
 
