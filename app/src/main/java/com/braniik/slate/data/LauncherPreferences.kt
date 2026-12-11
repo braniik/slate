@@ -1,6 +1,7 @@
 package com.braniik.slate.data
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -86,13 +87,24 @@ fun List<HomeScreenApp>.toJsonString(): String {
     return arr.toString()
 }
 
-fun String.toHomeScreenApps(): List<HomeScreenApp> {
+fun String.toHomeScreenApps(onSkip: (String) -> Unit = {}): List<HomeScreenApp> =
+    readEntries(onSkip) { it.toHomeScreenApp() }
+
+internal fun <T> String.readEntries(onSkip: (String) -> Unit, read: (JSONObject) -> T): List<T> {
     if (isBlank()) return emptyList()
-    return try {
-        val arr = JSONArray(this)
-        (0 until arr.length()).map { arr.getJSONObject(it).toHomeScreenApp() }
+    val arr = try {
+        JSONArray(this)
     } catch (_: Exception) {
-        emptyList()
+        onSkip(this)
+        return emptyList()
+    }
+    return (0 until arr.length()).mapNotNull { i ->
+        try {
+            read(arr.getJSONObject(i))
+        } catch (_: Exception) {
+            onSkip(arr.opt(i).toString())
+            null
+        }
     }
 }
 
@@ -112,7 +124,9 @@ fun Context.launcherSettingsFlow(): Flow<LauncherSettings> =
 
 fun Context.homeScreenAppsFlow(): Flow<List<HomeScreenApp>> =
     dataStore.data.map { prefs ->
-        (prefs[PreferenceKeys.HOME_SCREEN_APPS] ?: "").toHomeScreenApps()
+        (prefs[PreferenceKeys.HOME_SCREEN_APPS] ?: "").toHomeScreenApps {
+            Log.w("Slate", "Skipped unreadable home entry: $it")
+        }
     }
 
 suspend fun Context.saveSettings(settings: LauncherSettings) {

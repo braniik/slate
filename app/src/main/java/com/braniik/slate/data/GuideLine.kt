@@ -1,6 +1,7 @@
 package com.braniik.slate.data
 
 import android.content.Context
+import android.util.Log
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -33,19 +34,14 @@ fun List<GuideLine>.toGuideJsonString(): String {
     return arr.toString()
 }
 
-fun String.toGuideLines(): List<GuideLine> {
-    if (isBlank()) return emptyList()
-    return try {
-        val arr = JSONArray(this)
-        (0 until arr.length()).map { arr.getJSONObject(it).toGuideLine() }
-    } catch (_: Exception) {
-        emptyList()
-    }
-}
+fun String.toGuideLines(onSkip: (String) -> Unit = {}): List<GuideLine> =
+    readEntries(onSkip) { it.toGuideLine() }
 
 fun Context.guideLinesFlow(): Flow<List<GuideLine>> =
     dataStore.data.map { prefs ->
-        (prefs[PreferenceKeys.GUIDE_LINES] ?: "").toGuideLines()
+        (prefs[PreferenceKeys.GUIDE_LINES] ?: "").toGuideLines {
+            Log.w("Slate", "Skipped unreadable guide line: $it")
+        }
     }
 
 suspend fun Context.saveGuideLines(guides: List<GuideLine>) {
