@@ -72,6 +72,14 @@ If you add logic like that, add tests for it there.
 
 CI (`.github/workflows/ci.yml`) runs `./gradlew test assembleDebug` on every push and pull request, so you'll know within minutes whether your PR builds.
 
+For start-up work, measure before and after:
+
+    ./gradlew installDebug
+    scripts/startup-time.sh 10
+
+It cold-starts Slate ten times and prints the time until the home screen has its apps, then the median. Put both medians in the PR.
+Debug builds are slower than release, so compare debug to debug. The difference between before and after is what counts.
+
 **5. Open the PR.**
 
 Link the issue. Say what you changed and why, what devices you tested on, and include a screenshot or short recording for anything visual.

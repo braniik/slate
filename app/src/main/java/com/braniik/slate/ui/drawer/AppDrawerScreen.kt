@@ -1,6 +1,7 @@
 package com.braniik.slate.ui.drawer
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,6 +79,8 @@ fun AppDrawerScreen(
     LaunchedEffect(selectedIconPack, packageGeneration) {
         allApps = loadApps(context, selectedIconPack)
     }
+
+    ReportDrawnWhen { allApps != null }
 
     val homeAppsStore = remember { HomeAppsStore(context, scope) }
     val homeApps by homeAppsStore.apps.collectAsState()
