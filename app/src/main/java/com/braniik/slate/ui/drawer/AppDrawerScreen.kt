@@ -210,6 +210,7 @@ fun AppDrawerScreen(
                     val available = allApps.orEmpty().filter { it.key !in existing }
                     AddAppsOverlay(
                         apps = available,
+                        toolbarPosition = pos,
                         onAdd = { info ->
                             homeAppsStore.update { stored ->
                                 if (stored.any { it.key == info.key }) stored
@@ -393,7 +394,7 @@ internal fun centerFreescreenPos(
     footprintDp: Float = FOOTPRINT_DP
 ): Pair<Float, Float> =
     ((widthDp - footprintDp) / 2f).coerceAtLeast(0f) to
-            ((heightDp - footprintDp) / 2f).coerceAtLeast(0f)
+        ((heightDp - footprintDp) / 2f).coerceAtLeast(0f)
 
 internal fun gridFreescreenPos(
     index: Int,

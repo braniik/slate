@@ -10,17 +10,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,10 +23,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +52,8 @@ import com.braniik.slate.data.isDefaultLauncher
 import com.braniik.slate.data.requestDefaultLauncherIntent
 import com.braniik.slate.data.InstalledIconPack
 import com.braniik.slate.data.LocalWallpaperImage
+import com.braniik.slate.ui.drawer.common.SheetCard
+import com.braniik.slate.ui.drawer.common.SheetHeader
 import com.braniik.slate.ui.theme.SlateDanger
 import com.braniik.slate.ui.theme.SlateOnBackground
 import com.braniik.slate.ui.theme.SlateScrim
@@ -90,27 +83,9 @@ fun SlateSettingsSheet(
     var confirmSwitch by remember { mutableStateOf(false) }
     val targetMode = if (layoutMode == "freescreen") "list" else "freescreen"
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .windowInsetsPadding(barsBesideContent(toolbarPosition))
-            .padding(8.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(SlateSurface)
-    ) {
+    SheetCard(toolbarPosition) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text("settings", fontSize = 14.sp, color = SlateSubtle, letterSpacing = 2.sp)
-                IconButton(onClick = onClose, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Filled.Close, "close", tint = SlateSubtle, modifier = Modifier.size(18.dp))
-                }
-            }
+            SheetHeader("settings", onClose)
 
             Column(
                 modifier = Modifier
@@ -447,13 +422,6 @@ private fun OrientationOption(
             Text(description, fontSize = 11.sp, color = SlateSubtle)
         }
     }
-}
-
-@Composable
-private fun barsBesideContent(toolbarPosition: String): WindowInsets = when (toolbarPosition) {
-    "top" -> WindowInsets.navigationBars
-    "bottom" -> WindowInsets.statusBars
-    else -> WindowInsets.systemBars
 }
 
 @Composable

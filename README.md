@@ -122,6 +122,7 @@ git clone https://github.com/braniik/slate.git
     │   │   ├── EditDialogShell.kt  — reusable dialog frame with save/close
     │   │   ├── IconShape.kt        — shape definitions and picker
     │   │   ├── SearchField.kt      — single-line input tinted by the wallpaper's own foreground
+    │   │   ├── SheetCard.kt        — the opaque card overlays sit in (settings, add apps) and its header
     │   │   └── SwipeUp.kt          — swipe-up gesture modifier that lets taps and scrolls pass through
     │   ├── freescreen/
     │   │   ├── Axis.kt                 — X or Y, the direction to distribute along
