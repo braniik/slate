@@ -1,0 +1,6 @@
+1.3.2 starts faster and fixes a few things.
+
+Slate now remembers app names between starts, so your apps appear about 40% sooner.
+The four main toolbar buttons stay put in edit mode
+One broken saved entry no longer empties the home screen
+The add apps list sits on a card like settings. Thanks to 108dom for the request.

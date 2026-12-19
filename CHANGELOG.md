@@ -1,5 +1,15 @@
 # Slate Changelog
 
+## 1.3.1 → 1.3.2
+ 
+**1.3.2** is a speed and fixes release:
+ 
+- **Faster start:** Slate now remembers app names between starts instead of reading each one from its app, which took most of the time before your apps appeared. On my phone with 114 apps, the home screen has its apps about 40% sooner (332 -> 189 ms), and the more apps you have installed, the more it saves. Names are read fresh when an app updates, the system language changes or the system itself updates.
+- **Toolbar buttons stay put:** In edit mode, the edit tools appeared between the four main buttons and pushed them along. The main buttons now keep their place, and the edit tools appear ahead of them. Part of #13.
+- **Broken entries no longer empty the home screen:** One unreadable entry in the saved home layout or guide lines dropped the whole list. Slate now skips just that entry and keeps the rest.
+- **Add apps list as a card:** The add apps list sits on the same opaque card as settings, so it stays readable on any wallpaper. Requested by @108dom (#18).
+- **Smaller cleanups:** Slate no longer starts emoji support it didn't use, which saves about half a megabyte of memory, and `scripts/startup-time.sh` measures cold start for anyone working on speed.
+
 ## 1.3 → 1.3.1
  
 **1.3.1** is a memory optimisation release without new features:

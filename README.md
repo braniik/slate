@@ -177,7 +177,7 @@ git clone https://github.com/braniik/slate.git
 - [x] 1.2.3 — Readable toolbar on dark system wallpapers with bright accents
 - [x] 1.3 — Distribute: space selected freescreen icons evenly
 - [x] 1.3.1 — Lower memory use: icons are kept only at the size they are drawn
-- [ ] 1.3.2 — Fixes: main four toolbar buttons stay put, broken entries no longer empty the home screen, add apps list as a card
+- [x] 1.3.2 — Faster start and fixes: app names remembered between starts, main four toolbar buttons stay put, broken entries no longer empty the home screen, add apps list as a card
 - [ ] 1.4 — Light: light mode, app info from the add apps list, blanket settings for new apps
 
 ## Contributing
