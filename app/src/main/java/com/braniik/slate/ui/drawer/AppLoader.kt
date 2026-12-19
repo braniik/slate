@@ -15,7 +15,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import androidx.core.graphics.drawable.toDrawable
+import com.braniik.slate.data.CachedLabel
 import com.braniik.slate.data.IconPackManager
+import com.braniik.slate.data.labelCacheHeader
+import com.braniik.slate.data.readLabelCache
+import com.braniik.slate.data.writeLabelCache
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -64,8 +68,11 @@ suspend fun loadApps(context: Context, iconPackPackage: String): List<AppInfo> =
         val userManager = context.getSystemService(UserManager::class.java)
             ?: return@withContext emptyList()
         val myUser = Process.myUserHandle()
+        val header = context.labelCacheHeader()
+        val cached = context.readLabelCache(header)
+        val labels = HashMap<String, CachedLabel>()
 
-        launcherApps.profiles.flatMap { user ->
+        val apps = launcherApps.profiles.flatMap { user ->
             val serial = userManager.getSerialNumberForUser(user)
             val badge: ((Bitmap, Int) -> Bitmap)? =
                 if (user != myUser) { bitmap, sizePx ->
@@ -74,8 +81,13 @@ suspend fun loadApps(context: Context, iconPackPackage: String): List<AppInfo> =
                 } else null
             launcherApps.getActivityList(null, user).map { activity ->
                 val pkg = activity.applicationInfo.packageName
+                val cacheKey = "${activity.componentName.flattenToShortString()}:$serial"
+                val apkPath = activity.applicationInfo.sourceDir.orEmpty()
+                val label = cached[cacheKey]?.takeIf { it.apkPath == apkPath }?.label
+                    ?: activity.label.toString()
+                labels[cacheKey] = CachedLabel(apkPath, label)
                 AppInfo(
-                    label = activity.label.toString(),
+                    label = label,
                     packageName = pkg,
                     userSerial = serial,
                     user = user,
@@ -86,4 +98,7 @@ suspend fun loadApps(context: Context, iconPackPackage: String): List<AppInfo> =
         }
             .distinctBy { it.key }
             .sortedBy { it.label.lowercase() }
+
+        if (labels != cached) context.writeLabelCache(header, labels)
+        apps
     }

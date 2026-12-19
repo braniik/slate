@@ -95,6 +95,7 @@ git clone https://github.com/braniik/slate.git
 │   ├── GuidePattern.kt            — the grid guide lines carve out of the screen, and halving a region of it
 │   ├── HomeAppsStore.kt           — runtime owner of the home app list: edits apply in memory synchronously, DataStore trails as a write-behind mirror
 │   ├── IconPackManager.kt         — icon pack discovery, appfilter.xml parsing, icon resolution
+│   ├── LabelCache.kt              — app labels remembered between starts in a text file, dropped on a language or system change
 │   ├── LauncherPreferences.kt     — DataStore keys, HomeScreenApp model (package + profile identity), settings flows
 │   ├── LauncherRole.kt            — the HOME role: who holds it, requesting it, and the system screen that reassigns it
 │   ├── PackageChanges.kt          — flow of app/profile changes via LauncherApps.Callback
@@ -111,7 +112,7 @@ git clone https://github.com/braniik/slate.git
     │   ├── AppSearch.kt            — match ranking (prefix, word, substring, fuzzy, package) shared by picker and search
     │   ├── AppIcon.kt              — rememberAppIcon: an app's icon rasterized once per size, reused across recompositions
     │   ├── AppDrawerScreen.kt      — wires modes, dialogs, back handling, home reset, every home list edit goes through HomeAppsStore
-    │   ├── AppLoader.kt            — LauncherApps query across profiles; AppInfo holds the Drawable and renders badged, unmasked bitmaps on demand
+    │   ├── AppLoader.kt            — LauncherApps query across profiles, labels from the label cache when still valid, AppInfo holds the Drawable and renders badged, unmasked bitmaps on demand
     │   ├── HomeMode.kt             — NORMAL, ADDING, EDITING, DELETING, SEARCHING enum
     │   ├── HomeUiState.kt          — ephemeral mode/overlay/selection state, its two transitions: back (peel topmost) and home (reset)
     │   ├── LaunchSearch.kt         — swipe-up search: empty until you type, launches on a sole match

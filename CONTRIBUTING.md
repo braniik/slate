@@ -63,6 +63,7 @@ Unit tests live in `app/src/test/java/com/braniik/slate/` and cover the logic th
 ├── DistributeTest.kt              — even spacing, keeping both ends, any input order
 ├── GroupDragTest.kt               — group drag: edge limits, solo drags, followers copying the lead
 ├── GuidePatternTest.kt            — guide regions, halving, no duplicate guides
+├── LabelCacheTest.kt              — label cache: reading back what was written, language or system changes, broken lines
 ├── MarqueeSelectionTest.kt        — which icons a selection box catches
 ├── SwipeUpTest.kt                 — what counts as a swipe up
 └── SystemWallpaperContrastTest.kt — light or dark text against the system wallpaper
