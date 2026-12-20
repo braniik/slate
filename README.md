@@ -2,6 +2,14 @@
 
 A FOSS minimal Android launcher. Clean by default, yours visually.
 
+[![CI](https://github.com/braniik/slate/actions/workflows/ci.yml/badge.svg)](https://github.com/braniik/slate/actions/workflows/ci.yml)
+[![F-Droid](https://img.shields.io/f-droid/v/com.braniik.slate)](https://f-droid.org/packages/com.braniik.slate/)
+[![License: MIT](https://img.shields.io/github/license/braniik/slate)](LICENSE)
+[![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84)](#)
+[![Keep Android Open](https://img.shields.io/badge/Keep_Android-Open-3DDC84)](https://keepandroidopen.org)
+
+*Slate supports Keep Android Open: installing the apps you choose shouldn't depend on their developers registering with Google.*
+
 ## The idea
 
 Most launchers are too bloated and basically the same thing over and over, so I decided I'll try my take on a launcher :D. Slate does the opposite, you start with nothing and add what you want, where you want it. There will be no widget or news feeds, and definetly not AI. **You just launch apps.**
