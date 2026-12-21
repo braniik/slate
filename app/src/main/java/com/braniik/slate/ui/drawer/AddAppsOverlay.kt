@@ -30,6 +30,7 @@ internal fun AddAppsOverlay(
     apps: List<AppInfo>,
     toolbarPosition: String,
     onAdd: (AppInfo) -> Unit,
+    onAppInfo: (AppInfo) -> Unit,
     onClose: () -> Unit
 ) {
     var query by remember { mutableStateOf("") }
@@ -64,7 +65,7 @@ internal fun AddAppsOverlay(
                     modifier = Modifier.fillMaxSize()
                 ) {
                     items(visible, key = { it.key }) { app ->
-                        AppRow(app) { onAdd(app) }
+                        AppRow(app, onAppInfo = { onAppInfo(app) }) { onAdd(app) }
                     }
                 }
             }

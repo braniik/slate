@@ -20,6 +20,7 @@ Features:
 - Status and navigation bar icons adapt to the wallpaper too
 - Toolbar snaps to any screen edge with a custom or hidden title
 - Searchable app picker when adding apps
+- Long-press any app, on home or in the picker, to open its app info
 - Optional swipe-up search: type part of a name, the app opens once it is the only match
 - Work profile support: apps from Shelter/Island profiles show up badged
 - Shortcut to the system screen for switching your home app

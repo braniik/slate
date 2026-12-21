@@ -1,7 +1,7 @@
 package com.braniik.slate.ui.drawer.common
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,14 +24,20 @@ import com.braniik.slate.ui.drawer.rememberAppIcon
 private const val ROW_ICON_DP = 32
 
 @Composable
-internal fun AppRow(app: AppInfo, onClick: () -> Unit) {
+internal fun AppRow(app: AppInfo, onAppInfo: (() -> Unit)? = null, onClick: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .clickable { onClick() }
+            .combinedClickable(
+                onLongClickLabel = onAppInfo?.let { "app info" },
+                onLongClick = onAppInfo,
+                // long press on home doesn't vibrate either
+                hapticFeedbackEnabled = false,
+                onClick = onClick
+            )
             .padding(vertical = 10.dp, horizontal = 4.dp)
     ) {
         Image(

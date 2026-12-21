@@ -46,6 +46,7 @@ Freescreen mode is the centerpiece: your home screen is a blank **slate** where 
 - **Distribute:** With 3 or more icons selected in freescreen edit mode, space their centers evenly, horizontally or vertically while the two outermost icons stay put.
 - **Guide patterns:** In freescreen edit mode, tap a region and halve it. Symmetry without measuring by eye.
 - **Search when adding:** Filter the app picker.
+- **App info on long press:** Long-press an app on home or in the add apps list to open its system App Info page.
 - **Swipe up to search (opt-in):** Turn it on under **swipe up** in settings. Swipe up on home, type part of a name, and the app opens as soon as only one matches.
 - **Home app switching:** Jump straight to the system screen that picks your home app.
 - **You choose what shows up.** Tap + to add apps, tap the trash to remove. Nothing appears unless you put it there.
@@ -126,7 +127,7 @@ git clone https://github.com/braniik/slate.git
     │   ├── LaunchSearch.kt         — swipe-up search: empty until you type, launches on a sole match
     │   ├── Toolbar.kt              — position-aware toolbar
     │   ├── common/
-    │   │   ├── AppRow.kt           — one app as a tappable icon + name row, used by the picker and search
+    │   │   ├── AppRow.kt           — one app as a tappable icon + name row, used by the picker and search, long press for app info where the caller offers it
     │   │   ├── BlanketSetDialog.kt — bulk-set icon size/shape/rotation/labels for all apps
     │   │   ├── EditDialogShell.kt  — reusable dialog frame with save/close
     │   │   ├── IconShape.kt        — shape definitions and picker

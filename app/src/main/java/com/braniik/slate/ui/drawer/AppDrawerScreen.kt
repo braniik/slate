@@ -229,6 +229,7 @@ fun AppDrawerScreen(
                                 }
                             }
                         },
+                        onAppInfo = { info -> openAppInfo(context, info.packageName, info.userSerial) },
                         onClose = { ui.mode = HomeMode.NORMAL }
                     )
                 }
