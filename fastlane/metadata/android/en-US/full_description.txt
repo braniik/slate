@@ -12,7 +12,7 @@ Features:
 - Guide patterns: tap a region of the screen to halve it, for symmetry without measuring by eye
 - Multi-select: drag a box across the canvas to select icons, restyle them together or move them as a group
 - Distribute selected icons evenly, horizontally or vertically
-- Blanket-set: restyle every icon at once
+- Blanket-set: restyle every icon at once, and optionally the new ones as you add them
 - List mode, vertical or horizontal, drag-to-reorder
 - Per-app customization: icon size, shape (round, square, squircle, hexagon, octagon), rotation, labels
 - Icon pack support (ADW, Nova, Apex, GO, Tesla formats)

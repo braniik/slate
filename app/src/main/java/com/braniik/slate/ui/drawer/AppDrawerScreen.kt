@@ -35,15 +35,18 @@ import com.braniik.slate.data.pruneWallpaperImages
 import com.braniik.slate.data.guideLinesFlow
 import com.braniik.slate.data.HomeAppsStore
 import com.braniik.slate.data.iconPackFlow
+import com.braniik.slate.data.newAppDefaultsFlow
 import com.braniik.slate.data.saveGuideLines
 import com.braniik.slate.data.saveIconPack
 import com.braniik.slate.data.saveLayoutMode
 import com.braniik.slate.data.saveListOrientation
+import com.braniik.slate.data.saveNewAppDefaults
 import com.braniik.slate.data.saveSwipeSearch
 import com.braniik.slate.data.saveToolbarPosition
 import com.braniik.slate.data.saveToolbarTitle
 import com.braniik.slate.data.saveWallpaperConfig
 import com.braniik.slate.data.wallpaperConfigFlow
+import com.braniik.slate.data.withDefaults
 import com.braniik.slate.ui.drawer.common.BlanketSetDialog
 import com.braniik.slate.ui.drawer.common.swipeUp
 import com.braniik.slate.ui.drawer.freescreen.DistributeDialog
@@ -110,6 +113,7 @@ fun AppDrawerScreen(
 
     val wallpaperConfig by remember { context.wallpaperConfigFlow() }.collectAsState(initial = WallpaperConfig())
     val guideLines by remember { context.guideLinesFlow() }.collectAsState(initial = emptyList())
+    val newAppDefaults by remember { context.newAppDefaultsFlow() }.collectAsState(initial = null)
     val ui = rememberHomeUiState()
 
     LaunchedEffect(homeResetSignal) {
@@ -218,14 +222,13 @@ fun AppDrawerScreen(
                             homeAppsStore.update { stored ->
                                 if (stored.any { it.key == info.key }) stored
                                 else {
-                                    val (x, y) = centerFreescreenPos(screenWidthDp, screenHeightDp)
-                                    stored + HomeScreenApp(
+                                    val app = HomeScreenApp(
                                         packageName = info.packageName,
                                         userSerial = info.userSerial,
-                                        order = stored.size,
-                                        xPos = x,
-                                        yPos = y
-                                    )
+                                        order = stored.size
+                                    ).withDefaults(newAppDefaults)
+                                    val (x, y) = centerFreescreenPos(screenWidthDp, screenHeightDp, footprintOf(app))
+                                    stored + app.copy(xPos = x, yPos = y)
                                 }
                             }
                         },
@@ -355,10 +358,15 @@ fun AppDrawerScreen(
             BlanketSetDialog(
                 isFreescreen = settings.layoutMode == "freescreen",
                 selectedCount = targets.size,
+                newAppDefaults = newAppDefaults,
                 onDismiss = { ui.showBlanketSet = false },
-                onApply = { transform ->
+                onApply = { transform, forNewApps ->
                     homeAppsStore.update { stored ->
                         stored.map { if (targets.isEmpty() || it.key in targets) it.transform() else it }
+                    }
+                    if (targets.isEmpty()) {
+                        val look = (newAppDefaults ?: HomeScreenApp(packageName = "")).transform()
+                        scope.launch { context.saveNewAppDefaults(if (forNewApps) look else null) }
                     }
                     ui.showBlanketSet = false
                 }

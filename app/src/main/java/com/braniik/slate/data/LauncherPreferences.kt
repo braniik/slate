@@ -26,6 +26,7 @@ object PreferenceKeys {
     val GUIDE_LINES = stringPreferencesKey("guide_lines")
     val ICON_PACK = stringPreferencesKey("icon_pack")
     val SWIPE_SEARCH = booleanPreferencesKey("swipe_search")
+    val NEW_APP_DEFAULTS = stringPreferencesKey("new_app_defaults")
 }
 
 data class LauncherSettings(

@@ -65,6 +65,7 @@ Unit tests live in `app/src/test/java/com/braniik/slate/` and cover the logic th
 ├── GuidePatternTest.kt            — guide regions, halving, no duplicate guides
 ├── LabelCacheTest.kt              — label cache: reading back what was written, language or system changes, broken lines
 ├── MarqueeSelectionTest.kt        — which icons a selection box catches
+├── NewAppDefaultsTest.kt          — new apps take the saved look, keep their identity and place
 ├── SwipeUpTest.kt                 — what counts as a swipe up
 └── SystemWallpaperContrastTest.kt — light or dark text against the system wallpaper
 ```

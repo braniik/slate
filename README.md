@@ -41,7 +41,7 @@ Freescreen mode is the centerpiece: your home screen is a blank **slate** where 
 - **Icon rotation:** Rotate any icon from -360° to 360°. Shape rotates with the icon. Per-app or blanket-set.
 - **Icon packs:** Supports all major pack formats (ADW, Nova, Apex, GO, Tesla)
 - **Work profiles:** Apps from managed profiles (Shelter, Island) appear alongside personal apps, badged with the system work indicator, and launch into the right profile.
-- **Blanket-set:** Apply icon size, shape, rotation, or label settings to every app at once.
+- **Blanket-set:** Apply icon size, shape, rotation, or label settings to every app at once, and optionally to every app you add later.
 - **Multi-select:** In freescreen edit mode, drag a box across empty canvas to select several icons, then set their properties in one go. Tap icons to add or drop them from the selection. Drag any selected icon and the whole group moves with it.
 - **Distribute:** With 3 or more icons selected in freescreen edit mode, space their centers evenly, horizontally or vertically while the two outermost icons stay put.
 - **Guide patterns:** In freescreen edit mode, tap a region and halve it. Symmetry without measuring by eye.
@@ -107,6 +107,7 @@ git clone https://github.com/braniik/slate.git
 │   ├── LabelCache.kt              — app labels remembered between starts in a text file, dropped on a language or system change
 │   ├── LauncherPreferences.kt     — DataStore keys, HomeScreenApp model (package + profile identity), settings flows
 │   ├── LauncherRole.kt            — the HOME role: who holds it, requesting it, and the system screen that reassigns it
+│   ├── NewAppDefaults.kt          — the look newly added apps start with, set from blanket set
 │   ├── PackageChanges.kt          — flow of app/profile changes via LauncherApps.Callback
 │   ├── SystemWallpaperApplier.kt  — renders wallpaper config to the system wallpaper (skipped in system mode)
 │   ├── SystemWallpaperColor.kt    — whether the system wallpaper wants dark text: Android's hint on 12+, its primary color before
@@ -128,8 +129,8 @@ git clone https://github.com/braniik/slate.git
     │   ├── Toolbar.kt              — position-aware toolbar
     │   ├── common/
     │   │   ├── AppRow.kt           — one app as a tappable icon + name row, used by the picker and search, long press for app info where the caller offers it
-    │   │   ├── BlanketSetDialog.kt — bulk-set icon size/shape/rotation/labels for all apps
-    │   │   ├── EditDialogShell.kt  — reusable dialog frame with save/close
+    │   │   ├── BlanketSetDialog.kt — bulk-set icon size/shape/rotation/labels for all apps, optionally for new ones too
+    │   │   ├── EditDialogShell.kt  — reusable dialog frame with save/close, scrolls on short screens
     │   │   ├── IconShape.kt        — shape definitions and picker
     │   │   ├── SearchField.kt      — single-line input tinted by the wallpaper's own foreground
     │   │   ├── SheetCard.kt        — the opaque card overlays sit in (settings, add apps) and its header

@@ -5,6 +5,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Switch
@@ -18,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.braniik.slate.data.HomeScreenApp
 import com.braniik.slate.ui.theme.SlateBackground
@@ -39,32 +44,64 @@ private val switchColors
         uncheckedTrackColor = SlateBackground
     )
 
+private val checkboxColors
+    @Composable get() = CheckboxDefaults.colors(
+        checkedColor = SlateOnBackground,
+        checkmarkColor = SlateBackground,
+        uncheckedColor = SlateSubtle
+    )
+
 @Composable
 fun BlanketSetDialog(
     isFreescreen: Boolean,
     selectedCount: Int = 0,
+    newAppDefaults: HomeScreenApp?,
     onDismiss: () -> Unit,
-    onApply: (HomeScreenApp.() -> HomeScreenApp) -> Unit
+    onApply: (transform: HomeScreenApp.() -> HomeScreenApp, forNewApps: Boolean) -> Unit
 ) {
     val title = when (selectedCount) {
         0 -> "all apps"
         1 -> "1 app"
         else -> "$selectedCount apps"
     }
-    if (isFreescreen) FreescreenBlanket(title, onDismiss, onApply)
-    else ListBlanket(title, onDismiss, onApply)
+    val start = newAppDefaults ?: HomeScreenApp(packageName = "")
+    var forNewApps by remember { mutableStateOf(newAppDefaults != null) }
+    val onSave: (HomeScreenApp.() -> HomeScreenApp) -> Unit = { onApply(it, forNewApps) }
+    val newAppsOption: @Composable () -> Unit = {
+        if (selectedCount == 0) NewAppsCheckbox(forNewApps) { forNewApps = it }
+    }
+
+    if (isFreescreen) FreescreenBlanket(title, start, onDismiss, onSave, newAppsOption)
+    else ListBlanket(title, start, onDismiss, onSave, newAppsOption)
+}
+
+@Composable
+private fun NewAppsCheckbox(checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange)
+            .heightIn(min = 48.dp)
+    ) {
+        OptionLabel("also use for new apps")
+        Checkbox(checked = checked, onCheckedChange = null, colors = checkboxColors)
+    }
 }
 
 @Composable
 private fun FreescreenBlanket(
     title: String,
+    start: HomeScreenApp,
     onDismiss: () -> Unit,
-    onApply: (HomeScreenApp.() -> HomeScreenApp) -> Unit
+    onApply: (HomeScreenApp.() -> HomeScreenApp) -> Unit,
+    newAppsOption: @Composable () -> Unit
 ) {
-    var iconSize by remember { mutableIntStateOf(56) }
-    var showLabel by remember { mutableStateOf(true) }
-    var iconShape by remember { mutableStateOf("round") }
-    var rotation by remember { mutableFloatStateOf(0f) }
+    var iconSize by remember { mutableIntStateOf(start.iconSizeDp) }
+    var showLabel by remember { mutableStateOf(start.showLabel) }
+    var iconShape by remember { mutableStateOf(start.iconShape) }
+    var rotation by remember { mutableFloatStateOf(start.rotationDeg) }
 
     EditDialogShell(
         title = title,
@@ -124,20 +161,24 @@ private fun FreescreenBlanket(
                 colors = switchColors
             )
         }
+
+        newAppsOption()
     }
 }
 
 @Composable
 private fun ListBlanket(
     title: String,
+    start: HomeScreenApp,
     onDismiss: () -> Unit,
-    onApply: (HomeScreenApp.() -> HomeScreenApp) -> Unit
+    onApply: (HomeScreenApp.() -> HomeScreenApp) -> Unit,
+    newAppsOption: @Composable () -> Unit
 ) {
-    var textSize by remember { mutableIntStateOf(16) }
-    var iconSize by remember { mutableIntStateOf(32) }
-    var showIcon by remember { mutableStateOf(true) }
-    var iconShape by remember { mutableStateOf("round") }
-    var rotation by remember { mutableFloatStateOf(0f) }
+    var textSize by remember { mutableIntStateOf(start.listTextSizeSp) }
+    var iconSize by remember { mutableIntStateOf(start.listIconSizeDp) }
+    var showIcon by remember { mutableStateOf(start.showLabel) }
+    var iconShape by remember { mutableStateOf(start.iconShape) }
+    var rotation by remember { mutableFloatStateOf(start.rotationDeg) }
 
     EditDialogShell(
         title = title,
@@ -199,5 +240,7 @@ private fun ListBlanket(
                 colors = switchColors
             )
         }
+
+        newAppsOption()
     }
 }
